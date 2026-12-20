@@ -9,6 +9,8 @@ Thanks for helping improve this Vue starter. The project is a Vue 3 + TypeScript
 - Start the app with `npm run dev`. Vite listens on port 5173.
 - Install the Playwright browser once with `npm run test:e2e:setup`.
 
+The experimental Vue 3.6 RC falls outside some dependencies' declared peer ranges. The project `.npmrc` disables peer dependency enforcement for installs; those integrations are not officially confirmed compatible.
+
 ## Project map
 
 - `src/App.vue` contains the responsive shell, account menu, theme preference UI, and route transitions.
