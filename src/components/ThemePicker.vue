@@ -22,7 +22,7 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup vapor lang="ts">
 import type { ThemePreference } from '@/store'
 import { usePreferencesStore } from '@/store'
 

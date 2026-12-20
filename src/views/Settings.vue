@@ -94,7 +94,7 @@
   </section>
 </template>
 
-<script setup lang="ts">
+<script setup vapor lang="ts">
 import { computed, ref } from 'vue'
 import ThemePicker from '@/components/ThemePicker.vue'
 import { usePreferencesStore } from '@/store'

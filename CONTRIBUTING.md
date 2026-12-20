@@ -32,6 +32,8 @@ npm run lint
 
 `npm run validate:types` uses TypeScript's Vue content mapper to type-check `.vue` single-file components. The mapper executes as external code, enabled by `--runExternalCode`.
 
+Vue 3.6 RC Vapor mode is experimental. Vite aliases Vue to its Vapor-enabled browser runtime, and the app installs `vaporInteropPlugin` for VDOM-based dependencies. Vue Test Utils' VDOM wrapper cannot mount Vapor roots, so unit tests use direct app mounts; use Playwright to verify reactive user flows.
+
 `npm run test:e2e` generates Playwright tests from `.feature` files and runs Chromium. Keep stable `data-cy` selectors for browser tests. In Linux/WSL environments, `npm run test:e2e:setup` installs Chromium and its system dependencies.
 
 ## Patterns

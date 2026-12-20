@@ -98,7 +98,7 @@
   </section>
 </template>
 
-<script setup lang="ts">
+<script setup vapor lang="ts">
 import { computed, ref } from 'vue'
 
 type ProjectStatus = 'Active' | 'Planning' | 'Complete'
