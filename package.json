@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "npm run validate:types && vite build",
-    "validate:types": "tsc --noEmit",
+    "validate:types": "tsc --noEmit --runExternalCode",
     "serve": "vite preview",
     "test": "vitest run --silent",
     "test:watch": "vitest",
@@ -50,6 +50,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "@vue/compiler-dom": "^3.5.47",
     "@vue/compiler-sfc": "^3.5.47",
+    "@vue/content-mapper": "4.0.0-alpha.15",
     "@vue/server-renderer": "^3.5.47",
     "@vue/test-utils": "^2.6.0",
     "babel-loader": "^10.1.1",
