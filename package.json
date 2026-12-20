@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "npm run validate:types && vite build",
-    "validate:types": "vue-tsc --noEmit",
+    "validate:types": "tsc --noEmit",
     "serve": "vite preview",
     "test": "vitest run --silent",
     "test:watch": "vitest",
@@ -62,10 +62,9 @@
     "stylelint": "^18.2.0",
     "stylelint-config-recommended": "^19.1.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2",
-    "vue-tsc": "^3.3.14",
     "webpack": "^5.113.0"
   }
 }
