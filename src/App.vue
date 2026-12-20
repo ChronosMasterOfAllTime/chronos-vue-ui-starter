@@ -99,7 +99,7 @@
   </n-config-provider>
 </template>
 
-<script setup lang="ts">
+<script setup vapor lang="ts">
 import { darkTheme, lightTheme } from 'naive-ui'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'

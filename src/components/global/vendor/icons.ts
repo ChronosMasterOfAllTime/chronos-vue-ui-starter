@@ -83,6 +83,16 @@ export function getFontAwesomeComponent(name: IconName) {
   return () => h(FontAwesomeIcon, { icon: icons[name], 'aria-hidden': 'true' })
 }
 
+type GlobalIconComponents = {
+  [Name in keyof typeof IconName]: ReturnType<typeof getFontAwesomeComponent>
+}
+
+declare module 'vue' {
+  export interface GlobalComponents extends GlobalIconComponents {
+    FontAwesomeIcon: typeof FontAwesomeIcon
+  }
+}
+
 export default {
   install(app: App) {
     app.component('FontAwesomeIcon', FontAwesomeIcon)

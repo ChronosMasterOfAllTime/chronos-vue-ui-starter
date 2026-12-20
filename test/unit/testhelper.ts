@@ -1,35 +1,42 @@
 import { createTestingPinia, TestingOptions } from '@pinia/testing'
-import { ComponentMountingOptions, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import { Plugin } from 'vue'
+import { Component, createApp, Plugin, vaporInteropPlugin } from 'vue'
 import { globalComponents } from '@/components'
 import router from '@/router'
 
-export function mountComponent<T>(
-  component: T,
-  options: ComponentMountingOptions<T> = { shallow: false },
+export interface MountedComponent {
+  element: HTMLElement
+  unmount: () => void
+}
+
+export function mountComponent(
+  component: Component,
+  options: { props?: Record<string, unknown> } = {},
   mockStore?: TestingOptions,
   useRouter = false
-) {
+): MountedComponent {
   const pinia = mockStore
     ? createTestingPinia({ createSpy: vi.fn, ...mockStore })
     : createPinia()
   setActivePinia(pinia)
 
-  const plugins: Array<Plugin> = [pinia, globalComponents]
+  const plugins: Array<Plugin> = [vaporInteropPlugin, pinia, globalComponents]
 
   if (useRouter) {
     plugins.push(router)
   }
 
-  if (options.global?.plugins) {
-    options.global.plugins.push(...plugins)
-  } else {
-    options.global = {
-      ...(options.global || {}),
-      plugins
+  const app = createApp(component, options.props)
+  plugins.forEach((plugin) => app.use(plugin))
+  const element = document.createElement('div')
+  document.body.appendChild(element)
+  app.mount(element)
+
+  return {
+    element,
+    unmount: () => {
+      app.unmount()
+      element.remove()
     }
   }
-
-  return mount(component, options)
 }

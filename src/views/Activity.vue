@@ -47,7 +47,7 @@
   </section>
 </template>
 
-<script setup lang="ts">
+<script setup vapor lang="ts">
 import { computed, ref } from 'vue'
 
 type ActivityKind = 'Project' | 'Account' | 'Workspace'

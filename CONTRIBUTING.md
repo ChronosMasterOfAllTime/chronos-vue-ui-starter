@@ -9,6 +9,8 @@ Thanks for helping improve this Vue starter. The project is a Vue 3 + TypeScript
 - Start the app with `npm run dev`. Vite listens on port 5173.
 - Install the Playwright browser once with `npm run test:e2e:setup`.
 
+The experimental Vue 3.6 RC falls outside some dependencies' declared peer ranges. The project `.npmrc` disables peer dependency enforcement for installs; those integrations are not officially confirmed compatible.
+
 ## Project map
 
 - `src/App.vue` contains the responsive shell, account menu, theme preference UI, and route transitions.
@@ -29,6 +31,10 @@ npm run test:e2e
 npm run build
 npm run lint
 ```
+
+`npm run validate:types` uses TypeScript's Vue content mapper to type-check `.vue` single-file components. The mapper executes as external code, enabled by `--runExternalCode`.
+
+Vue 3.6 RC Vapor mode is experimental. Vite aliases Vue to its Vapor-enabled browser runtime, and the app installs `vaporInteropPlugin` for VDOM-based dependencies. Vue Test Utils' VDOM wrapper cannot mount Vapor roots, so unit tests use direct app mounts; use Playwright to verify reactive user flows.
 
 `npm run test:e2e` generates Playwright tests from `.feature` files and runs Chromium. Keep stable `data-cy` selectors for browser tests. In Linux/WSL environments, `npm run test:e2e:setup` installs Chromium and its system dependencies.
 

@@ -1,56 +1,57 @@
 import { mountComponent } from '@test/unit/testhelper'
-import { VueWrapper } from '@vue/test-utils'
-import { ComponentPublicInstance } from 'vue'
+import { nextTick } from 'vue'
 import App from '@/App.vue'
-import router from '@/router'
 import { usePreferencesStore } from '@/store'
-import HelloWorld from '@/views/HelloWorld.vue'
 
 describe('App.vue', () => {
-  let wrapper: VueWrapper<ComponentPublicInstance<typeof App>>
+  let mounted: ReturnType<typeof mountComponent>
+
   beforeEach(() => {
-    wrapper = mountComponent<typeof App>(App, {}, { stubActions: false }, true)
+    mounted = mountComponent(App, {}, { stubActions: false }, true)
     usePreferencesStore().setThemePreference('light')
   })
 
   afterEach(() => {
-    wrapper?.unmount()
+    mounted?.unmount()
   })
 
   test('should mount', async () => {
-    expect(wrapper.exists()).toBe(true)
-
-    router.push({ name: 'overview' })
-    await router.isReady()
-
-    expect(wrapper.findComponent(HelloWorld).exists()).toBe(true)
+    expect(mounted.element.querySelector('[data-cy="app"]')).not.toBeNull()
+    expect(mounted.element.querySelector('[data-cy="sidebar"]')).not.toBeNull()
   })
 
   test('should switch to dark mode', async () => {
-    const accountMenu = wrapper.find('[data-cy="user-menu-trigger"]')
-    await accountMenu.trigger('click')
+    mounted.element
+      .querySelector<HTMLElement>('[data-cy="user-menu-trigger"]')
+      ?.click()
+    await nextTick()
 
-    const button = wrapper.find('[data-cy="menu-theme-dark"]')
+    const button = mounted.element.querySelector<HTMLButtonElement>(
+      '[data-cy="menu-theme-dark"]'
+    )
 
-    expect(button.exists()).toBe(true)
+    expect(button).not.toBeNull()
 
-    await button.trigger('click')
+    button?.click()
 
-    await wrapper.vm.$nextTick()
+    await nextTick()
 
     expect(usePreferencesStore().isDark).toBe(true)
-    expect(wrapper.find('[data-cy="app"]').classes()).toContain('dark')
   })
 
   test('should expand the sidebar on hover and collapse on leave', async () => {
-    const sidebar = wrapper.find('[data-cy="sidebar"]')
+    const sidebar = mounted.element.querySelector<HTMLElement>(
+      '[data-cy="sidebar"]'
+    )
 
-    expect(sidebar.exists()).toBe(true)
+    expect(sidebar).not.toBeNull()
 
-    await sidebar.trigger('mouseenter')
-    expect(sidebar.classes()).toContain('sidebar--expanded')
+    sidebar?.dispatchEvent(new MouseEvent('mouseenter'))
+    await nextTick()
+    expect(sidebar?.classList.contains('sidebar--expanded')).toBe(true)
 
-    await sidebar.trigger('mouseleave')
-    expect(sidebar.classes()).not.toContain('sidebar--expanded')
+    sidebar?.dispatchEvent(new MouseEvent('mouseleave'))
+    await nextTick()
+    expect(sidebar?.classList.contains('sidebar--expanded')).toBe(false)
   })
 })

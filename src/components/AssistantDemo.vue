@@ -113,7 +113,7 @@
   </Transition>
 </template>
 
-<script setup lang="ts">
+<script setup vapor lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 interface ChatMessage {

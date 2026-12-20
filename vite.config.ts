@@ -30,6 +30,9 @@ export default defineConfig(({ mode }) => ({
     }
   },
   resolve: {
+    alias: {
+      vue: 'vue/dist/vue.runtime-with-vapor.esm-browser.js'
+    },
     tsconfigPaths: true
   },
   build: {
