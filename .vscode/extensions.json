@@ -1,7 +1,7 @@
 {
   "recommendations": [
     "vue.volar",
-    "zixuanchen.vitest-explorer",
+    "vitest.explorer",
     "bradlc.vscode-tailwindcss",
     "foxundermoon.shell-format",
     "syler.sass-indented",
