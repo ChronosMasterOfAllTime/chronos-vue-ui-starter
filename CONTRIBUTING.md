@@ -50,3 +50,12 @@ Vue 3.6 RC Vapor mode is experimental. Vite aliases Vue to its Vapor-enabled bro
 ## Pull requests
 
 Keep changes focused, describe user-visible behavior and verification in the PR, and include or update tests for changed flows. Do not commit generated output such as `dist/`, `coverage/`, `.features-gen/`, or `test-results/`.
+
+## Agent skills and references
+
+See the [skill catalog](docs/agent-skills.md) for onboarding and implementation
+workflows, and the [official docs index](docs/frameworks.md) for framework links.
+Skills live under `.github/skills/<name>/SKILL.md` with matching `name` and a
+task-specific `description` in YAML frontmatter. Keep recipes aligned with actual
+scripts, runtime constraints, and test helpers; label uninstalled integrations as
+optional. Validate metadata and relative links for documentation-only changes.
