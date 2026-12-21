@@ -28,6 +28,27 @@ Since TypeScript cannot handle type information for `.vue` imports, they are shi
   - Node 26.x is used in CI
 - Run `npm install` in the repository root to install dependencies
 
+## Develop with an agent
+
+The starter includes 23 task-focused [agent skills](docs/agent-skills.md) for
+onboarding, feature development, APIs, UI/state, branding, testing, accessibility,
+authentication, internationalization, time zones, performance, and deployment.
+Start by asking your agent to use `app-discovery`; it will clarify your backend,
+application architecture, and requirements before recommending integrations.
+For existing apps, use the [skill-selection guide](docs/agent-skills.md#choose-a-skill)
+to start with the right specialty, including debugging, API contracts, telemetry,
+security/privacy, data-heavy UI, files, realtime recovery, or demo customization.
+Supporting clients can select by skill descriptions; no separate router or MCP
+server is required.
+
+To apply your own colors, ask your agent to use `branding` and paste your palette
+or theme tokens. It will clarify color roles and light/dark handling before
+mapping the palette into custom styles and Naive UI.
+
+See the [official framework docs index](docs/frameworks.md) for version-aware
+references and repo-specific caveats. Skills provide guidance without adding
+optional runtime or testing dependencies.
+
 ## Commands
 
 - `npm run dev`
